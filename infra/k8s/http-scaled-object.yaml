@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: lucid-lamarr-e769ee0297-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-299202-coll-34f15b95d9d644f0bba3b62aed795d4a/ # e.g. /infallible-naveen-... lucid-lamarr-e769ee0297/
+  scaleTargetRef:
+    name: lucid-lamarr-e769ee0297-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: lucid-lamarr-e769ee0297-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
